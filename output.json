@@ -1,0 +1,11 @@
+{
+  "data": {
+    "fullName": null,
+    "dateOfBirth": null,
+    "candidateNumber": null,
+    "centreName": null,
+    "session": null,
+    "results": []
+  },
+  "hash": "0df16fdb2c5017f969ecd2ecc8622f9eafa5cf874fcc66e14d642a7e74525ccb"
+}
