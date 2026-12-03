@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  password  String
+  role      String   @default("user")
+  full_name String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model Certificate {
+  id             Int      @id @default(autoincrement())
+  certificate_id String   @unique
+  student_name   String
+  student_email  String?
+  course_name    String
+  issue_date     DateTime?
+  issuer         String?
+  status         String   @default("active")
+  blockchain_hash String?
+  created_at     DateTime @default(now())
+}
+
+model Transaction {
+  id             Int      @id @default(autoincrement())
+  transaction_id String   @unique
+  certificate_id String?
+  from_user      String?
+  to_user        String?
+  amount         Float?
+  status         String?
+  created_at     DateTime @default(now())
+}
